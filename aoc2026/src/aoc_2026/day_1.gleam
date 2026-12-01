@@ -7,13 +7,9 @@ import gleam/string
 fn parse_input(input: String) {
   input
   |> string.split("\n")
-  |> list.map(fn(line) {
-    let assert Ok(num) = int.parse(line)
-    num
-  })
+  |> list.filter_map(int.parse)
   |> list.fold(dict.new(), fn(d, curr) {
-    d
-    |> dict.upsert(curr, fn(n) {
+    dict.upsert(d, curr, fn(n) {
       case n {
         Some(i) -> i + 1
         None -> 0
