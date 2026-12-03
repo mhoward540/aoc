@@ -65,6 +65,10 @@ fn walk_squares(grid: Grid(Space)) -> Int {
   })
 }
 
+fn walk_squares_rot(grid: Grid(Space)) -> Int {
+  todo
+}
+
 pub fn pt_1(input: String) {
   input
   |> parse_input
@@ -72,5 +76,6 @@ pub fn pt_1(input: String) {
 }
 
 pub fn pt_2(input: String) {
-  todo as "part 2 not implemented"
+  input
+  |> parse_input
 }
