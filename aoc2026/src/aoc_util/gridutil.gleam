@@ -178,16 +178,32 @@ pub fn up(c: Coord) -> Coord {
   #(c.0 - 1, c.1)
 }
 
+pub fn up_dist(c: Coord, dist: Int) -> Coord {
+  #(c.0 - dist, c.1)
+}
+
 pub fn down(c: Coord) -> Coord {
   #(c.0 + 1, c.1)
+}
+
+pub fn down_dist(c: Coord, dist: Int) -> Coord {
+  #(c.0 + dist, c.1)
 }
 
 pub fn left(c: Coord) -> Coord {
   #(c.0, c.1 - 1)
 }
 
+pub fn left_dist(c: Coord, dist: Int) -> Coord {
+  #(c.0, c.1 - dist)
+}
+
 pub fn right(c: Coord) -> Coord {
   #(c.0, c.1 + 1)
+}
+
+pub fn right_dist(c: Coord, dist) -> Coord {
+  #(c.0, c.1 + dist)
 }
 
 pub fn move_cardinals(c: Coord) -> List(Coord) {
