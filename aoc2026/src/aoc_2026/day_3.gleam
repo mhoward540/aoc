@@ -76,6 +76,5 @@ pub fn pt_1(input: String) {
 }
 
 pub fn pt_2(input: String) {
-  input
-  |> parse_input
+  todo
 }
