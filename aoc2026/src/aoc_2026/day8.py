@@ -21,16 +21,33 @@ def part1(pwd: PasswordDescription) -> str:
   n = 1
   while len(curr) < pwd.start + pwd.length:
     addtl = curr[n - 1 : n + n - 1]
-    print(addtl)
+    # print(addtl)
     curr += addtl[::-1]
-    print(curr)
-    print("")
+    # print(curr)
+    # print("")
     n += 1
 
   return curr[pwd.start - 1 : pwd.start + pwd.length - 1]
 
+# brute force doesn't work
+# potential approach:
+# the string is basically repeating. Especially at larger values of N, the string will just be a huge copy of some part of the string
+# we can work out how many iterations it would take to get to the proper lenght
+# then maybe we can work backwards from there (this is where it falls apart) - which iteration did those characters come from?
+# it seems like also this is asking for some kind of pointers approach, because copying and creating so many strings is kinda intensive
 def part2(pwd: PasswordDescription) -> str:
-  pass
+  curr = pwd.seed
+  n = 1
+  more = 100000000000000
+  while len(curr) < pwd.start + pwd.length + more:
+    addtl = curr[n - 1 : n + n - 1]
+    # print(addtl)
+    curr += addtl[::-1]
+    # print(curr)
+    # print("")
+    n += 1
+
+  return curr[pwd.start + more - 1 : pwd.start + pwd.length + more - 1]
 
 if __name__ == "__main__":
     s = ""
